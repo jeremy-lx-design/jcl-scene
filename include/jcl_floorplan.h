@@ -20,7 +20,7 @@ typedef struct {
 
 typedef struct {
     char    name[32];
-    double *pts;       /* x0,y0,x1,y1,... */
+    double *pts; /* x0,y0,x1,y1,... */
     int     n;
 } jcl_fp_room_t;
 
@@ -31,26 +31,26 @@ typedef struct {
 
 /* Furniture / obstacles (scene files): oriented box or cylinder. */
 typedef struct {
-    char   type[16];     /* bed, sofa, cabinet, appliance, ... */
+    char   type[16];  /* bed, sofa, cabinet, appliance, ... */
     bool   cylinder;
-    double center[3];    /* z = middle */
-    double size[3];      /* w (along yaw), d, h; cylinder: diameter, -, h */
-    double yaw;          /* degrees */
+    double center[3]; /* z = middle */
+    double size[3];   /* w (along yaw), d, h; cylinder: diameter, -, h */
+    double yaw;       /* degrees */
 } jcl_fp_object_t;
 
 typedef struct {
-    jcl_fp_wall_t  *walls;
-    int         n_walls;
-    jcl_fp_room_t  *rooms;
-    int         n_rooms;
-    jcl_fp_point_t *points;
-    int         n_points;
-    jcl_fp_point_t *nodes;       /* planned node positions (markers from the scene editor) */
-    int         n_nodes;
+    jcl_fp_wall_t   *walls;
+    int              n_walls;
+    jcl_fp_room_t   *rooms;
+    int              n_rooms;
+    jcl_fp_point_t  *points;
+    int              n_points;
+    jcl_fp_point_t  *nodes; /* planned node positions (markers from the scene editor) */
+    int              n_nodes;
     jcl_fp_object_t *objects;
-    int         n_objects;
-    double      min[2], max[2];  /* bounding box */
-    bool        loaded;
+    int              n_objects;
+    double           min[2], max[2]; /* bounding box */
+    bool             loaded;
 } jcl_floorplan_t;
 
 bool jcl_fp_load(jcl_floorplan_t *fp, const char *path, char *err, int errcap);
